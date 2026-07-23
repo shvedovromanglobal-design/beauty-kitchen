@@ -1,0 +1,320 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Beauty Kitchen — студия красоты в Comcity",
+  description:
+    "Маникюр, педикюр, оформление бровей и уход за лицом в Beauty Kitchen. Киевское шоссе, Comcity. Онлайн-запись ежедневно с 09:00 до 21:00.",
+};
+
+const bookingUrl = "https://widget.sonline.su/ru/services/?placeid=118603582";
+const telegramUrl = "https://t.me/beautykitchenCC";
+const mapUrl = "https://yandex.ru/maps/org/beauty_kitchen/151119118493/";
+
+const priceGroups = [
+  {
+    title: "Маникюр",
+    lead: "Уход, покрытие и коррекция",
+    items: [
+      ["Экспресс-маникюр", "1 000 ₽"],
+      ["Маникюр", "1 600 ₽"],
+      ["Мужской маникюр", "1 900 ₽"],
+      ["Маникюр + лак", "2 000 ₽"],
+      ["Мужской маникюр + покрытие", "2 600 ₽"],
+      ["Маникюр + гель-лак", "3 000 ₽"],
+      ["Детский маникюр", "1 000 ₽"],
+    ],
+  },
+  {
+    title: "Педикюр",
+    lead: "Классический и SMART-уход",
+    items: [
+      ["Экспресс-педикюр", "2 200 ₽"],
+      ["Полный педикюр", "2 900 ₽"],
+      ["Мужской педикюр", "3 200 ₽"],
+      ["Экспресс + гель-лак", "3 500 ₽"],
+      ["Полный + гель-лак", "4 000 ₽"],
+      ["SMART к процедуре", "+500 ₽"],
+      ["Массаж стоп, 15 минут", "700 ₽"],
+    ],
+  },
+  {
+    title: "Брови и ресницы",
+    lead: "Форма, цвет и ламинирование",
+    items: [
+      ["Коррекция + окрашивание", "2 200 ₽"],
+      ["Архитектура + окрашивание", "2 800 ₽"],
+      ["Мужская коррекция бровей", "1 500 ₽"],
+      ["Окрашивание ресниц", "1 000 ₽"],
+      ["Ламинирование ресниц", "3 300 ₽"],
+      ["Ламинирование бровей", "3 800 ₽"],
+      ["Снятие наращённых ресниц", "500 ₽"],
+    ],
+  },
+  {
+    title: "Наращивание",
+    lead: "Длина и коррекция",
+    items: [
+      ["Наращивание, длина 1–2", "4 200 ₽"],
+      ["Наращивание, длина 3–4", "4 500 ₽"],
+      ["Наращивание, длина 5+", "5 100 ₽"],
+      ["Коррекция, длина 1–2", "4 000 ₽"],
+      ["Коррекция, длина 3–4", "4 200 ₽"],
+      ["Коррекция, длина 5+", "4 700 ₽"],
+      ["Ремонт ногтя", "350–500 ₽"],
+    ],
+  },
+];
+
+const extras = [
+  ["Укрепление гелем", "900 ₽"],
+  ["Укрепление пудрой", "600 ₽"],
+  ["Френч", "800 ₽"],
+  ["Кошачий глаз / светоотражающий", "1 200 / 1 000 ₽"],
+  ["Дизайн одного ногтя", "от 100 ₽"],
+  ["Холодная парафинотерапия", "900 ₽"],
+  ["Массаж рук, 15 минут", "550 ₽"],
+  ["Маникюр + педикюр в 4 руки", "+700 ₽"],
+];
+
+const faceRituals = [
+  ["Сияй", "Сияние и свежий тон", "/images/complexes/complex-1.jpg"],
+  ["Перезагрузка", "Очищение и лимфодренаж", "/images/complexes/complex-2.jpg"],
+  ["Фундамент молодости", "Пилинг и восстановление", "/images/complexes/complex-3.jpg"],
+  ["Лифтинг без уколов", "Микротоки и упругость", "/images/complexes/complex-4.jpg"],
+  ["Объёмное увлажнение", "4D-увлажнение и гиалуроновая сыворотка", "/images/complexes/complex-6.jpg"],
+  ["Наливное яблочко", "RF-лифтинг и живой коллаген", "/images/complexes/complex-8.jpg"],
+  ["Бодрое утро", "Лимфодренаж и кислородная маска", "/images/complexes/complex-9.jpg"],
+  ["Скульптура лица", "RF + EMS и пептидный уход", "/images/complexes/complex-10.jpg"],
+];
+
+const gallery = [
+  ["/images/works/marble-nails.jpg", "Мраморный дизайн ногтей"],
+  ["/images/works/french-nails.jpg", "Френч в нюдовых оттенках"],
+  ["/images/studio/cosmetics.jpg", "Профессиональная косметика в студии"],
+  ["/images/works/wine-nails.jpg", "Маникюр винного оттенка"],
+  ["/images/works/nude-nails.jpg", "Нюдовый маникюр"],
+  ["/images/studio/brushes.jpg", "Инструменты для ухода за лицом"],
+  ["/images/works/dark-nails.jpg", "Тёмный маникюр"],
+  ["/images/works/red-nails.jpg", "Красный маникюр"],
+];
+
+const reviews = [
+  ["Нина К.", "Очень уютная студия, приятная атмосфера и внимательное отношение."],
+  ["Мария Р.", "Аккуратная работа и красивый результат — именно то, что хотелось."],
+  ["Анна Р.", "Удобное расположение в Comcity и действительно комфортный сервис."],
+];
+
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+
+export default function Home() {
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Beauty Kitchen — наверх">
+          <span className="brand-mark">BK</span>
+          <span>
+            <b>Beauty Kitchen</b>
+            <small>студия красоты · Comcity</small>
+          </span>
+        </a>
+        <nav aria-label="Основная навигация">
+          <a href="#services">Услуги</a>
+          <a href="#works">Работы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a className="button button-small" href={bookingUrl} target="_blank" rel="noreferrer">
+          Записаться <Arrow />
+        </a>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="hero-copy">
+          <p className="eyebrow">Маникюр · брови · уход за лицом</p>
+          <h1>Красота, для которой <i>нашлось время</i></h1>
+          <p className="hero-text">
+            Камерная студия в Comcity: два мастера, спокойная атмосфера и услуги,
+            которые удобно собрать в один визит.
+          </p>
+          <div className="hero-actions">
+            <a className="button" href={bookingUrl} target="_blank" rel="noreferrer">
+              Выбрать время <Arrow />
+            </a>
+            <a className="text-link" href="tel:+79774277007">+7 977 427-70-07</a>
+          </div>
+          <div className="trust-row">
+            <span><strong>4,9</strong> рейтинг на Яндексе</span>
+            <span><strong>103</strong> оценки гостей</span>
+            <span><strong>09–21</strong> ежедневно</span>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <img src="/images/works/french-nails.jpg" alt="Маникюр, выполненный в Beauty Kitchen" />
+          <div className="hero-note">
+            <span>Хорошее место</span>
+            <b>2026</b>
+          </div>
+        </div>
+      </section>
+
+      <section className="ticker" aria-label="Направления студии">
+        <span>Маникюр</span><i>✦</i><span>Педикюр</span><i>✦</i><span>Брови</span><i>✦</i>
+        <span>Ресницы</span><i>✦</i><span>Уход за лицом</span>
+      </section>
+
+      <section className="section intro" id="services">
+        <div>
+          <p className="eyebrow">Всё в одном месте</p>
+          <h2>Соберите свой визит</h2>
+        </div>
+        <p>
+          Можно прийти на одну процедуру или совместить услуги. График мастеров гибкий —
+          актуальные окна всегда видны в онлайн-записи.
+        </p>
+      </section>
+
+      <section className="price-grid section-narrow">
+        {priceGroups.map((group, index) => (
+          <article className="price-card" key={group.title}>
+            <div className="price-index">0{index + 1}</div>
+            <p className="card-kicker">{group.lead}</p>
+            <h3>{group.title}</h3>
+            <div className="price-list">
+              {group.items.map(([name, price]) => (
+                <div className="price-row" key={name}>
+                  <span>{name}</span><b>{price}</b>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="extras section-narrow">
+        <div>
+          <p className="eyebrow">Дополнения</p>
+          <h2>Детали решают</h2>
+        </div>
+        <div className="extras-list">
+          {extras.map(([name, price]) => (
+            <div key={name}><span>{name}</span><b>{price}</b></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="face-section">
+        <div className="section face-heading">
+          <div>
+            <p className="eyebrow light">Уход за лицом</p>
+            <h2>45 минут для себя</h2>
+          </div>
+          <p>Каждый комплекс длится 45 минут и стоит 3 500 ₽. Подберём ритуал под состояние кожи и желаемый эффект.</p>
+        </div>
+        <div className="ritual-scroller">
+          {faceRituals.map(([title, desc, imageSrc]) => (
+            <article className="ritual-card" key={title}>
+              <img src={imageSrc} alt={`Комплекс ухода «${title}»`} loading="lazy" />
+              <div>
+                <span>45 мин · 3 500 ₽</span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section studio-story">
+        <div className="video-frame">
+          <video autoPlay muted loop playsInline preload="metadata" poster="/images/studio/plants.jpg">
+            <source src="/media/studio.mp4" type="video/mp4" />
+          </video>
+          <span>Beauty Kitchen изнутри</span>
+        </div>
+        <div className="story-copy">
+          <p className="eyebrow">Наша кухня красоты</p>
+          <h2>Два мастера. Один стандарт заботы.</h2>
+          <p>
+            Ногтевой мастер отвечает за маникюр, педикюр и дизайн. Бровист-косметолог —
+            за архитектуру бровей, ресницы и программы ухода за лицом.
+          </p>
+          <div className="team-pills">
+            <span>Ногтевой сервис</span>
+            <span>Брови и косметология</span>
+          </div>
+          <a className="text-link" href={bookingUrl} target="_blank" rel="noreferrer">Посмотреть расписание <Arrow /></a>
+        </div>
+      </section>
+
+      <section className="works section" id="works">
+        <div className="works-heading">
+          <div>
+            <p className="eyebrow">Работы и атмосфера</p>
+            <h2>Сделано в Beauty Kitchen</h2>
+          </div>
+          <a className="text-link" href={telegramUrl} target="_blank" rel="noreferrer">Больше в Telegram <Arrow /></a>
+        </div>
+        <div className="gallery">
+          {gallery.map(([src, alt], index) => (
+            <figure className={`gallery-item gallery-${index + 1}`} key={src}>
+              <img src={src} alt={alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="reviews section-narrow">
+        <div className="review-summary">
+          <p className="eyebrow">Говорят гости</p>
+          <div><strong>4,9</strong><span>★★★★★</span></div>
+          <p>на основе 103 оценок в Яндекс Картах</p>
+          <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">Все отзывы <Arrow /></a>
+        </div>
+        <div className="review-list">
+          {reviews.map(([name, text]) => (
+            <blockquote key={name}>
+              <p>«{text}»</p>
+              <cite>{name} · Яндекс Карты</cite>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact-section" id="contacts">
+        <div className="contact-copy">
+          <p className="eyebrow light">Ждём вас</p>
+          <h2>Beauty Kitchen<br />в Comcity</h2>
+          <a className="address" href={mapUrl} target="_blank" rel="noreferrer">
+            Киевское шоссе, 22-й километр,<br />6с1кА5, этаж −2 <Arrow />
+          </a>
+          <div className="contact-details">
+            <div><span>График</span><b>Ежедневно, 09:00–21:00</b></div>
+            <div><span>Телефон</span><a href="tel:+79774277007">+7 977 427-70-07</a></div>
+            <div><span>Оплата</span><b>Карта, наличные, QR и СБП</b></div>
+          </div>
+          <div className="contact-actions">
+            <a className="button button-light" href={bookingUrl} target="_blank" rel="noreferrer">Записаться онлайн <Arrow /></a>
+            <a className="button button-outline" href={telegramUrl} target="_blank" rel="noreferrer">Telegram-канал <Arrow /></a>
+          </div>
+        </div>
+        <div className="contact-image">
+          <img src="/images/studio/gold-plant.jpg" alt="Интерьер Beauty Kitchen" loading="lazy" />
+        </div>
+      </section>
+
+      <footer>
+        <a className="brand brand-footer" href="#top">
+          <span className="brand-mark">BK</span>
+          <span><b>Beauty Kitchen</b><small>студия красоты · Comcity</small></span>
+        </a>
+        <p>Цены актуальны по материалам студии. Итоговая стоимость зависит от выбранной услуги.</p>
+        <span>© 2026 Beauty Kitchen</span>
+      </footer>
+
+      <a className="mobile-booking" href={bookingUrl} target="_blank" rel="noreferrer">
+        Записаться онлайн <Arrow />
+      </a>
+    </main>
+  );
+}
