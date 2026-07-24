@@ -226,7 +226,7 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="extras section-narrow">
+      <section className="extras section-narrow" id="extras">
         <div>
           <h2>Дополнительно</h2>
         </div>
@@ -237,7 +237,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="face-section">
+      <section className="face-section" id="face">
         <div className="section face-heading">
           <div>
             <p className="eyebrow light">Уход за лицом</p>
@@ -248,7 +248,7 @@ export default function Home() {
         <div className="ritual-scroller">
           {faceRituals.map(([title, desc, imageSrc]) => (
             <article className="ritual-card" key={title}>
-              <img src={imageSrc} alt={`Комплекс ухода «${title}»`} loading="lazy" />
+              <img src={imageSrc} alt={`Комплекс ухода «${title}»`} loading="eager" />
               <div>
                 <span>45 мин · 3 500 ₽</span>
                 <h3>{title}</h3>
@@ -259,14 +259,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="brow-section section-narrow">
+      <section className="brow-section section-narrow" id="brows">
         <div className="brow-heading">
           <p className="eyebrow">Брови и ресницы</p>
           <h2>Выразительный взгляд</h2>
         </div>
         <article className="price-card brow-price-card">
           <p className="card-kicker">{browPriceGroup.lead}</p>
-          <h3>{browPriceGroup.title}</h3>
           <div className="price-list">
             {browPriceGroup.items.map(([name, price]) => (
               <div className="price-row" key={name}>
@@ -277,7 +276,7 @@ export default function Home() {
         </article>
       </section>
 
-      <section className="section studio-story">
+      <section className="section studio-story" id="studio">
         <div className="video-frame">
           <video autoPlay muted loop playsInline preload="metadata" poster="/images/studio/plants.jpg">
             <source src="/media/studio.mp4" type="video/mp4" />
@@ -302,7 +301,7 @@ export default function Home() {
         <div className="gallery">
           {gallery.map(([src, alt], index) => (
             <figure className={`gallery-item gallery-${index + 1}`} key={src}>
-              <img src={src} alt={alt} loading="lazy" />
+              <img src={src} alt={alt} loading="eager" />
             </figure>
           ))}
         </div>
