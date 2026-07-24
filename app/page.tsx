@@ -144,7 +144,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Маникюр · педикюр · уход за лицом · брови и ресницы</p>
+          <p className="eyebrow">Маникюр и педикюр · Уход за лицом · Брови и ресницы</p>
           <h1>Красота, для которой <i>нашлось время</i></h1>
           <p className="hero-text">
             Студия красоты в Comcity с онлайн-записью и удобным графиком —
@@ -228,8 +228,7 @@ export default function Home() {
 
       <section className="extras section-narrow">
         <div>
-          <p className="eyebrow">Дополнительно</p>
-          <h2>Детали решают</h2>
+          <h2>Дополнительно</h2>
         </div>
         <div className="extras-list">
           {extras.map(([name, price]) => (
