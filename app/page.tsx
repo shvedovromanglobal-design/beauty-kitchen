@@ -144,7 +144,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Маникюр и педикюр · Уход за лицом · Брови и ресницы</p>
+          <p className="eyebrow">Маникюр · Педикюр · Уход за лицом · Брови и ресницы</p>
           <h1>Красота, для которой <i>нашлось время</i></h1>
           <p className="hero-text">
             Студия красоты в Comcity с онлайн-записью и удобным графиком —
