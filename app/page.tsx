@@ -10,12 +10,11 @@ const bookingUrl = "https://widget.sonline.su/ru/services/?placeid=118603582";
 const telegramUrl = "https://t.me/beautykitchenCC";
 const mapUrl = "https://yandex.ru/maps/org/beauty_kitchen/151119118493/";
 
-const priceGroups = [
+const nailPriceGroups = [
   {
     title: "Маникюр",
     lead: "Уход, покрытие и коррекция",
     items: [
-      ["Экспресс-маникюр", "1 000 ₽"],
       ["Маникюр", "1 600 ₽"],
       ["Мужской маникюр", "1 900 ₽"],
       ["Маникюр + лак", "2 000 ₽"],
@@ -38,19 +37,6 @@ const priceGroups = [
     ],
   },
   {
-    title: "Брови и ресницы",
-    lead: "Форма, цвет и ламинирование",
-    items: [
-      ["Коррекция + окрашивание", "2 200 ₽"],
-      ["Архитектура + окрашивание", "2 800 ₽"],
-      ["Мужская коррекция бровей", "1 500 ₽"],
-      ["Окрашивание ресниц", "1 000 ₽"],
-      ["Ламинирование ресниц", "3 300 ₽"],
-      ["Ламинирование бровей", "3 800 ₽"],
-      ["Снятие наращённых ресниц", "500 ₽"],
-    ],
-  },
-  {
     title: "Наращивание",
     lead: "Длина и коррекция",
     items: [
@@ -62,6 +48,33 @@ const priceGroups = [
       ["Коррекция, длина 5+", "4 700 ₽"],
       ["Ремонт ногтя", "350–500 ₽"],
     ],
+  },
+];
+
+const browPriceGroup = {
+  title: "Брови и ресницы",
+  lead: "Форма, цвет и ламинирование",
+  items: [
+    ["Коррекция + окрашивание", "2 200 ₽"],
+    ["Архитектура + окрашивание", "2 800 ₽"],
+    ["Мужская коррекция бровей", "1 500 ₽"],
+    ["Окрашивание ресниц", "1 000 ₽"],
+    ["Ламинирование ресниц", "3 300 ₽"],
+    ["Ламинирование бровей", "3 800 ₽"],
+    ["Снятие наращённых ресниц", "500 ₽"],
+  ],
+};
+
+const featuredComplexes = [
+  {
+    eyebrow: "Комплекс для рук",
+    title: "Снятие · маникюр · покрытие",
+    price: "3 300 ₽",
+  },
+  {
+    eyebrow: "Комплекс для ног",
+    title: "Снятие · педикюр · покрытие",
+    price: "4 300 ₽",
   },
 ];
 
@@ -131,11 +144,11 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Маникюр · брови · уход за лицом</p>
+          <p className="eyebrow">Маникюр · педикюр · уход за лицом · брови и ресницы</p>
           <h1>Красота, для которой <i>нашлось время</i></h1>
           <p className="hero-text">
-            Камерная студия в Comcity: два мастера, спокойная атмосфера и услуги,
-            которые удобно собрать в один визит.
+            Студия красоты в Comcity с онлайн-записью и удобным графиком —
+            выберите услугу и подходящее время за пару минут.
           </p>
           <div className="hero-actions">
             <a className="button" href={bookingUrl} target="_blank" rel="noreferrer">
@@ -159,8 +172,15 @@ export default function Home() {
       </section>
 
       <section className="ticker" aria-label="Направления студии">
-        <span>Маникюр</span><i>✦</i><span>Педикюр</span><i>✦</i><span>Брови</span><i>✦</i>
-        <span>Ресницы</span><i>✦</i><span>Уход за лицом</span>
+        <span>Маникюр</span><i>✦</i><span>Педикюр</span><i>✦</i><span>Уход за лицом</span><i>✦</i>
+        <span>Брови</span><i>✦</i><span>Ресницы</span>
+      </section>
+
+      <section className="first-visit-offer" aria-label="Скидка на первое посещение">
+        <span>Первое знакомство</span>
+        <strong>−10%</strong>
+        <p>на первое посещение Beauty Kitchen</p>
+        <a href={bookingUrl} target="_blank" rel="noreferrer">Получить скидку <Arrow /></a>
       </section>
 
       <section className="section intro" id="services">
@@ -174,8 +194,23 @@ export default function Home() {
         </p>
       </section>
 
+      <section className="featured-complexes section-narrow" aria-label="Комплексы Beauty Kitchen">
+        {featuredComplexes.map((complex) => (
+          <article className="complex-card" key={complex.title}>
+            <p>{complex.eyebrow}</p>
+            <h3>{complex.title}</h3>
+            <div>
+              <strong>{complex.price}</strong>
+              <a href={bookingUrl} target="_blank" rel="noreferrer" aria-label={`Записаться на ${complex.title}`}>
+                Записаться <Arrow />
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
       <section className="price-grid section-narrow">
-        {priceGroups.map((group, index) => (
+        {nailPriceGroups.map((group, index) => (
           <article className="price-card" key={group.title}>
             <div className="price-index">0{index + 1}</div>
             <p className="card-kicker">{group.lead}</p>
@@ -193,7 +228,7 @@ export default function Home() {
 
       <section className="extras section-narrow">
         <div>
-          <p className="eyebrow">Дополнения</p>
+          <p className="eyebrow">Дополнительно</p>
           <h2>Детали решают</h2>
         </div>
         <div className="extras-list">
@@ -225,6 +260,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="brow-section section-narrow">
+        <div className="brow-heading">
+          <p className="eyebrow">Брови и ресницы</p>
+          <h2>Выразительный взгляд</h2>
+        </div>
+        <article className="price-card brow-price-card">
+          <p className="card-kicker">{browPriceGroup.lead}</p>
+          <h3>{browPriceGroup.title}</h3>
+          <div className="price-list">
+            {browPriceGroup.items.map(([name, price]) => (
+              <div className="price-row" key={name}>
+                <span>{name}</span><b>{price}</b>
+              </div>
+            ))}
+          </div>
+        </article>
+      </section>
+
       <section className="section studio-story">
         <div className="video-frame">
           <video autoPlay muted loop playsInline preload="metadata" poster="/images/studio/plants.jpg">
@@ -233,16 +286,8 @@ export default function Home() {
           <span>Beauty Kitchen изнутри</span>
         </div>
         <div className="story-copy">
-          <p className="eyebrow">Наша кухня красоты</p>
-          <h2>Два мастера. Один стандарт заботы.</h2>
-          <p>
-            Ногтевой мастер отвечает за маникюр, педикюр и дизайн. Бровист-косметолог —
-            за архитектуру бровей, ресницы и программы ухода за лицом.
-          </p>
-          <div className="team-pills">
-            <span>Ногтевой сервис</span>
-            <span>Брови и косметология</span>
-          </div>
+          <p className="eyebrow">Атмосфера студии</p>
+          <h2>Beauty Kitchen изнутри</h2>
           <a className="text-link" href={bookingUrl} target="_blank" rel="noreferrer">Посмотреть расписание <Arrow /></a>
         </div>
       </section>
