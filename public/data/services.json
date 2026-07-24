@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-07-24",
+  "featuredComplexes": [
+    {
+      "id": "hands-complex",
+      "eyebrow": "Комплекс для рук",
+      "name": "Снятие · маникюр · покрытие",
+      "price": "3 300 ₽"
+    },
+    {
+      "id": "feet-complex",
+      "eyebrow": "Комплекс для ног",
+      "name": "Снятие · педикюр · покрытие",
+      "price": "4 300 ₽"
+    }
+  ],
+  "groups": [
+    {
+      "id": "manicure",
+      "title": "Маникюр",
+      "lead": "Уход, покрытие и коррекция",
+      "items": [
+        { "id": "manicure-basic", "name": "Маникюр", "price": "1 600 ₽" },
+        { "id": "manicure-men", "name": "Мужской маникюр", "price": "1 900 ₽" },
+        { "id": "manicure-lacquer", "name": "Маникюр + лак", "price": "2 000 ₽" },
+        { "id": "manicure-men-coating", "name": "Мужской маникюр + покрытие", "price": "2 600 ₽" },
+        { "id": "manicure-gel", "name": "Маникюр + гель-лак", "price": "3 000 ₽" },
+        { "id": "manicure-kids", "name": "Детский маникюр", "price": "1 000 ₽" }
+      ]
+    },
+    {
+      "id": "pedicure",
+      "title": "Педикюр",
+      "lead": "Классический и SMART-уход",
+      "items": [
+        { "id": "pedicure-express", "name": "Экспресс-педикюр", "price": "2 200 ₽" },
+        { "id": "pedicure-full", "name": "Полный педикюр", "price": "2 900 ₽" },
+        { "id": "pedicure-men", "name": "Мужской педикюр", "price": "3 200 ₽" },
+        { "id": "pedicure-express-gel", "name": "Экспресс + гель-лак", "price": "3 500 ₽" },
+        { "id": "pedicure-full-gel", "name": "Полный + гель-лак", "price": "4 000 ₽" },
+        { "id": "pedicure-smart", "name": "SMART к процедуре", "price": "+500 ₽" },
+        { "id": "pedicure-massage", "name": "Массаж стоп, 15 минут", "price": "700 ₽" }
+      ]
+    },
+    {
+      "id": "extensions",
+      "title": "Наращивание",
+      "lead": "Длина и коррекция",
+      "items": [
+        { "id": "extensions-1-2", "name": "Наращивание, длина 1–2", "price": "4 200 ₽" },
+        { "id": "extensions-3-4", "name": "Наращивание, длина 3–4", "price": "4 500 ₽" },
+        { "id": "extensions-5", "name": "Наращивание, длина 5+", "price": "5 100 ₽" },
+        { "id": "extensions-correction-1-2", "name": "Коррекция, длина 1–2", "price": "4 000 ₽" },
+        { "id": "extensions-correction-3-4", "name": "Коррекция, длина 3–4", "price": "4 200 ₽" },
+        { "id": "extensions-correction-5", "name": "Коррекция, длина 5+", "price": "4 700 ₽" },
+        { "id": "extensions-repair", "name": "Ремонт ногтя", "price": "350–500 ₽" }
+      ]
+    }
+  ],
+  "extras": [
+    { "id": "extra-gel", "name": "Укрепление гелем", "price": "900 ₽" },
+    { "id": "extra-powder", "name": "Укрепление пудрой", "price": "600 ₽" },
+    { "id": "extra-french", "name": "Френч", "price": "800 ₽" },
+    { "id": "extra-cat-eye", "name": "Кошачий глаз / светоотражающий", "price": "1 200 / 1 000 ₽" },
+    { "id": "extra-design", "name": "Дизайн одного ногтя", "price": "от 100 ₽" },
+    { "id": "extra-paraffin", "name": "Холодная парафинотерапия", "price": "900 ₽" },
+    { "id": "extra-hand-massage", "name": "Массаж рук, 15 минут", "price": "550 ₽" },
+    { "id": "extra-four-hands", "name": "Маникюр + педикюр в 4 руки", "price": "+700 ₽" }
+  ],
+  "faceCare": {
+    "eyebrow": "Уход за лицом",
+    "title": "45 минут для себя",
+    "description": "Каждый комплекс длится 45 минут и стоит 3 500 ₽. Подберём ритуал под состояние кожи и желаемый эффект.",
+    "duration": "45 мин",
+    "price": "3 500 ₽",
+    "items": [
+      { "id": "face-shine", "name": "Сияй", "description": "Сияние и свежий тон", "image": "/images/complexes/complex-1.jpg" },
+      { "id": "face-reboot", "name": "Перезагрузка", "description": "Очищение и лимфодренаж", "image": "/images/complexes/complex-2.jpg" },
+      { "id": "face-youth", "name": "Фундамент молодости", "description": "Пилинг и восстановление", "image": "/images/complexes/complex-3.jpg" },
+      { "id": "face-lifting", "name": "Лифтинг без уколов", "description": "Микротоки и упругость", "image": "/images/complexes/complex-4.jpg" },
+      { "id": "face-hydration", "name": "Объёмное увлажнение", "description": "4D-увлажнение и гиалуроновая сыворотка", "image": "/images/complexes/complex-6.jpg" },
+      { "id": "face-apple", "name": "Наливное яблочко", "description": "RF-лифтинг и живой коллаген", "image": "/images/complexes/complex-8.jpg" },
+      { "id": "face-morning", "name": "Бодрое утро", "description": "Лимфодренаж и кислородная маска", "image": "/images/complexes/complex-9.jpg" },
+      { "id": "face-sculpture", "name": "Скульптура лица", "description": "RF + EMS и пептидный уход", "image": "/images/complexes/complex-10.jpg" }
+    ]
+  },
+  "brows": {
+    "eyebrow": "Брови и ресницы",
+    "title": "Выразительный взгляд",
+    "lead": "Форма, цвет и ламинирование",
+    "items": [
+      { "id": "brows-color", "name": "Коррекция + окрашивание", "price": "2 200 ₽" },
+      { "id": "brows-architecture", "name": "Архитектура + окрашивание", "price": "2 800 ₽" },
+      { "id": "brows-men", "name": "Мужская коррекция бровей", "price": "1 500 ₽" },
+      { "id": "lashes-color", "name": "Окрашивание ресниц", "price": "1 000 ₽" },
+      { "id": "lashes-lamination", "name": "Ламинирование ресниц", "price": "3 300 ₽" },
+      { "id": "brows-lamination", "name": "Ламинирование бровей", "price": "3 800 ₽" },
+      { "id": "lashes-removal", "name": "Снятие наращённых ресниц", "price": "500 ₽" }
+    ]
+  }
+}

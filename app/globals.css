@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #111512;
-  --cream: #f3f6f3;
-  --paper: #ffffff;
-  --green: #4f6a58;
-  --green-mid: #6f8777;
-  --green-light: #e4ebe5;
-  --line: rgba(17, 21, 18, 0.18);
+  --ink: #242c27;
+  --ink-soft: #3c4941;
+  --cream: #f1f3ee;
+  --paper: #fbfaf7;
+  --green: #667b6b;
+  --green-deep: #405247;
+  --green-mid: #8b9b8e;
+  --green-light: #e3e9e3;
+  --green-wash: #edf1ec;
+  --warm-wash: #f3eee7;
+  --line: rgba(36, 44, 39, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -58,7 +62,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   gap: 28px;
-  background: var(--ink);
+  background: var(--green-deep);
   color: white;
   font-size: 13px;
   font-weight: 650;
@@ -74,7 +78,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   min-height: 820px;
   display: grid;
   grid-template-columns: 54% 46%;
-  background: var(--paper);
+  background: linear-gradient(135deg, var(--green-wash) 0%, var(--paper) 58%);
   color: var(--ink);
 }
 .hero-copy { padding: 190px max(64px, calc((100vw - 1320px) / 2)) 90px; display: flex; flex-direction: column; justify-content: center; }
@@ -95,7 +99,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .trust-row strong { display: block; margin-bottom: 5px; font: 400 25px/1 Georgia, serif; color: var(--ink); letter-spacing: -.04em; }
 .hero-visual { position: relative; overflow: hidden; }
 .hero-visual > img { height: 100%; object-fit: cover; }
-.hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36,43,32,.15), transparent 30%); }
+.hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64,82,71,.2), rgba(64,82,71,.03) 38%, transparent 65%); }
 .hero-note {
   position: absolute; z-index: 2; right: 34px; bottom: 34px; width: 132px; height: 132px;
   display: grid; place-content: center; text-align: center; border-radius: 50%; background: var(--green-light); color: var(--ink); transform: rotate(-8deg);
@@ -103,7 +107,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-note span { font: italic 15px Georgia, serif; }
 .hero-note b { margin-top: 2px; font: 500 30px Georgia, serif; }
 
-.ticker { min-height: 74px; padding: 16px 5vw; display: flex; align-items: center; justify-content: center; gap: 2.7vw; overflow: hidden; background: var(--ink); color: white; white-space: nowrap; }
+.ticker { min-height: 74px; padding: 16px 5vw; display: flex; align-items: center; justify-content: center; gap: 2.7vw; overflow: hidden; background: var(--green-deep); color: white; white-space: nowrap; }
 .ticker span { font: 400 clamp(20px, 2.1vw, 34px)/1 Georgia, serif; letter-spacing: -.03em; }
 .ticker i { font-size: 11px; opacity: .7; }
 
@@ -130,7 +134,8 @@ h2 { font-size: clamp(48px, 5.3vw, 78px); line-height: .95; }
 .intro > p, .face-heading > p { margin: 0; font-size: 16px; line-height: 1.7; color: #6c6e65; }
 
 .featured-complexes { margin-bottom: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.complex-card { min-height: 310px; padding: 38px 40px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); background: white; color: var(--ink); }
+.complex-card { min-height: 310px; padding: 38px 40px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); background: var(--green-wash); color: var(--ink); }
+.complex-card:nth-child(2) { background: var(--warm-wash); }
 .complex-card > p { margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--green); }
 .complex-card h3 { max-width: 460px; margin: 24px 0 36px; font: 400 clamp(33px, 3.4vw, 51px)/.98 Georgia, serif; letter-spacing: -.045em; }
 .complex-card > div { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
@@ -138,7 +143,7 @@ h2 { font-size: clamp(48px, 5.3vw, 78px); line-height: .95; }
 .complex-card a { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 5px; border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 700; }
 
 .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.price-card { position: relative; padding: 43px 42px 37px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+.price-card { position: relative; padding: 43px 42px 37px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.72); }
 .price-index { position: absolute; right: 26px; top: 26px; font: 400 13px Georgia, serif; color: var(--green); }
 .card-kicker { margin: 0 0 9px; color: #77786f; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }
 .price-card h3, .ritual-card h3 { margin: 0; font: 400 38px/1 Georgia, serif; letter-spacing: -.04em; }
@@ -153,7 +158,7 @@ h2 { font-size: clamp(48px, 5.3vw, 78px); line-height: .95; }
 .extras-list > div { padding: 17px 0; display: flex; justify-content: space-between; gap: 30px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .extras-list b { white-space: nowrap; }
 
-.face-section { padding: 120px 0; background: var(--ink); color: white; overflow: hidden; }
+.face-section { padding: 120px 0; background: linear-gradient(135deg, var(--green-deep), #506257); color: white; overflow: hidden; }
 .face-heading { display: grid; grid-template-columns: 1fr .75fr; gap: 12%; align-items: end; }
 .face-heading > p { color: rgba(255,255,255,.63); }
 .ritual-scroller { margin-top: 65px; padding: 0 max(32px, calc((100vw - 1320px) / 2)); display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -169,7 +174,7 @@ h2 { font-size: clamp(48px, 5.3vw, 78px); line-height: .95; }
 .brow-section { padding: 72px 0 52px; display: block; }
 .brow-heading { margin-bottom: 42px; }
 .brow-heading h2 { max-width: 760px; font-size: clamp(48px, 5vw, 72px); }
-.brow-price-card { border: 1px solid var(--line); padding: 32px 40px 26px; }
+.brow-price-card { border: 1px solid var(--line); padding: 32px 40px 26px; background: var(--green-wash); }
 .brow-price-card .price-list { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 52px; }
 .brow-price-card .price-row:nth-child(-n + 2) { border-top: none; }
 
@@ -203,7 +208,7 @@ blockquote { margin: 0; padding: 27px 0 29px; border-bottom: 1px solid var(--lin
 blockquote p { margin: 0 0 13px; font: 400 25px/1.35 Georgia, serif; letter-spacing: -.025em; }
 blockquote cite { font-style: normal; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #7b7c73; }
 
-.contact-section { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: white; }
+.contact-section { display: grid; grid-template-columns: 1fr 1fr; background: var(--green-deep); color: white; }
 .contact-copy { padding: 110px max(64px, calc((100vw - 1320px) / 2)); padding-right: 7vw; }
 .contact-copy h2 { font-size: clamp(56px, 6vw, 88px); }
 .address { display: inline-block; margin-top: 36px; font: 400 21px/1.45 Georgia, serif; }
@@ -219,7 +224,7 @@ blockquote cite { font-style: normal; font-size: 10px; text-transform: uppercase
 .contact-image { min-height: 750px; }
 .contact-image img { height: 100%; object-fit: cover; }
 
-footer { padding: 50px max(32px, calc((100vw - 1320px) / 2)); display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 40px; background: var(--ink); color: white; }
+footer { padding: 50px max(32px, calc((100vw - 1320px) / 2)); display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 40px; background: #35463c; color: white; }
 .brand-footer { align-self: center; }
 footer p { max-width: 430px; margin: 0; color: rgba(255,255,255,.5); font-size: 10px; line-height: 1.6; }
 footer > span { font-size: 10px; opacity: .5; white-space: nowrap; }
@@ -279,7 +284,7 @@ footer > span { font-size: 10px; opacity: .5; white-space: nowrap; }
   .mobile-booking {
     position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px; min-height: 58px;
     display: flex; align-items: center; justify-content: center; gap: 30px; border-radius: 100px;
-    background: var(--ink); color: white; font-size: 13px; font-weight: 700; box-shadow: 0 8px 28px rgba(0,0,0,.25);
+    background: var(--green-deep); color: white; font-size: 13px; font-weight: 700; box-shadow: 0 8px 28px rgba(36,44,39,.22);
   }
 }
 

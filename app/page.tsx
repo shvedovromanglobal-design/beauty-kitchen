@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import services from "@/public/data/services.json";
 
 export const metadata: Metadata = {
   title: "Beauty Kitchen — студия красоты в Comcity",
@@ -9,96 +10,6 @@ export const metadata: Metadata = {
 const bookingUrl = "https://widget.sonline.su/ru/services/?placeid=118603582";
 const telegramUrl = "https://t.me/beautykitchenCC";
 const mapUrl = "https://yandex.ru/maps/org/beauty_kitchen/151119118493/";
-
-const nailPriceGroups = [
-  {
-    title: "Маникюр",
-    lead: "Уход, покрытие и коррекция",
-    items: [
-      ["Маникюр", "1 600 ₽"],
-      ["Мужской маникюр", "1 900 ₽"],
-      ["Маникюр + лак", "2 000 ₽"],
-      ["Мужской маникюр + покрытие", "2 600 ₽"],
-      ["Маникюр + гель-лак", "3 000 ₽"],
-      ["Детский маникюр", "1 000 ₽"],
-    ],
-  },
-  {
-    title: "Педикюр",
-    lead: "Классический и SMART-уход",
-    items: [
-      ["Экспресс-педикюр", "2 200 ₽"],
-      ["Полный педикюр", "2 900 ₽"],
-      ["Мужской педикюр", "3 200 ₽"],
-      ["Экспресс + гель-лак", "3 500 ₽"],
-      ["Полный + гель-лак", "4 000 ₽"],
-      ["SMART к процедуре", "+500 ₽"],
-      ["Массаж стоп, 15 минут", "700 ₽"],
-    ],
-  },
-  {
-    title: "Наращивание",
-    lead: "Длина и коррекция",
-    items: [
-      ["Наращивание, длина 1–2", "4 200 ₽"],
-      ["Наращивание, длина 3–4", "4 500 ₽"],
-      ["Наращивание, длина 5+", "5 100 ₽"],
-      ["Коррекция, длина 1–2", "4 000 ₽"],
-      ["Коррекция, длина 3–4", "4 200 ₽"],
-      ["Коррекция, длина 5+", "4 700 ₽"],
-      ["Ремонт ногтя", "350–500 ₽"],
-    ],
-  },
-];
-
-const browPriceGroup = {
-  title: "Брови и ресницы",
-  lead: "Форма, цвет и ламинирование",
-  items: [
-    ["Коррекция + окрашивание", "2 200 ₽"],
-    ["Архитектура + окрашивание", "2 800 ₽"],
-    ["Мужская коррекция бровей", "1 500 ₽"],
-    ["Окрашивание ресниц", "1 000 ₽"],
-    ["Ламинирование ресниц", "3 300 ₽"],
-    ["Ламинирование бровей", "3 800 ₽"],
-    ["Снятие наращённых ресниц", "500 ₽"],
-  ],
-};
-
-const featuredComplexes = [
-  {
-    eyebrow: "Комплекс для рук",
-    title: "Снятие · маникюр · покрытие",
-    price: "3 300 ₽",
-  },
-  {
-    eyebrow: "Комплекс для ног",
-    title: "Снятие · педикюр · покрытие",
-    price: "4 300 ₽",
-  },
-];
-
-const extras = [
-  ["Укрепление гелем", "900 ₽"],
-  ["Укрепление пудрой", "600 ₽"],
-  ["Френч", "800 ₽"],
-  ["Кошачий глаз / светоотражающий", "1 200 / 1 000 ₽"],
-  ["Дизайн одного ногтя", "от 100 ₽"],
-  ["Холодная парафинотерапия", "900 ₽"],
-  ["Массаж рук, 15 минут", "550 ₽"],
-  ["Маникюр + педикюр в 4 руки", "+700 ₽"],
-];
-
-const faceRituals = [
-  ["Сияй", "Сияние и свежий тон", "/images/complexes/complex-1.jpg"],
-  ["Перезагрузка", "Очищение и лимфодренаж", "/images/complexes/complex-2.jpg"],
-  ["Фундамент молодости", "Пилинг и восстановление", "/images/complexes/complex-3.jpg"],
-  ["Лифтинг без уколов", "Микротоки и упругость", "/images/complexes/complex-4.jpg"],
-  ["Объёмное увлажнение", "4D-увлажнение и гиалуроновая сыворотка", "/images/complexes/complex-6.jpg"],
-  ["Наливное яблочко", "RF-лифтинг и живой коллаген", "/images/complexes/complex-8.jpg"],
-  ["Бодрое утро", "Лимфодренаж и кислородная маска", "/images/complexes/complex-9.jpg"],
-  ["Скульптура лица", "RF + EMS и пептидный уход", "/images/complexes/complex-10.jpg"],
-];
 
 const gallery = [
   ["/images/works/marble-nails.jpg", "Мраморный дизайн ногтей"],
@@ -195,13 +106,13 @@ export default function Home() {
       </section>
 
       <section className="featured-complexes section-narrow" aria-label="Комплексы Beauty Kitchen">
-        {featuredComplexes.map((complex) => (
-          <article className="complex-card" key={complex.title}>
+        {services.featuredComplexes.map((complex) => (
+          <article className="complex-card" key={complex.id}>
             <p>{complex.eyebrow}</p>
-            <h3>{complex.title}</h3>
+            <h3>{complex.name}</h3>
             <div>
               <strong>{complex.price}</strong>
-              <a href={bookingUrl} target="_blank" rel="noreferrer" aria-label={`Записаться на ${complex.title}`}>
+              <a href={bookingUrl} target="_blank" rel="noreferrer" aria-label={`Записаться на ${complex.name}`}>
                 Записаться <Arrow />
               </a>
             </div>
@@ -210,15 +121,15 @@ export default function Home() {
       </section>
 
       <section className="price-grid section-narrow">
-        {nailPriceGroups.map((group, index) => (
-          <article className="price-card" key={group.title}>
+        {services.groups.map((group, index) => (
+          <article className="price-card" key={group.id}>
             <div className="price-index">0{index + 1}</div>
             <p className="card-kicker">{group.lead}</p>
             <h3>{group.title}</h3>
             <div className="price-list">
-              {group.items.map(([name, price]) => (
-                <div className="price-row" key={name}>
-                  <span>{name}</span><b>{price}</b>
+              {group.items.map((item) => (
+                <div className="price-row" key={item.id}>
+                  <span>{item.name}</span><b>{item.price}</b>
                 </div>
               ))}
             </div>
@@ -231,8 +142,8 @@ export default function Home() {
           <h2>Дополнительно</h2>
         </div>
         <div className="extras-list">
-          {extras.map(([name, price]) => (
-            <div key={name}><span>{name}</span><b>{price}</b></div>
+          {services.extras.map((item) => (
+            <div key={item.id}><span>{item.name}</span><b>{item.price}</b></div>
           ))}
         </div>
       </section>
@@ -240,19 +151,19 @@ export default function Home() {
       <section className="face-section" id="face">
         <div className="section face-heading">
           <div>
-            <p className="eyebrow light">Уход за лицом</p>
-            <h2>45 минут для себя</h2>
+            <p className="eyebrow light">{services.faceCare.eyebrow}</p>
+            <h2>{services.faceCare.title}</h2>
           </div>
-          <p>Каждый комплекс длится 45 минут и стоит 3 500 ₽. Подберём ритуал под состояние кожи и желаемый эффект.</p>
+          <p>{services.faceCare.description}</p>
         </div>
         <div className="ritual-scroller">
-          {faceRituals.map(([title, desc, imageSrc]) => (
-            <article className="ritual-card" key={title}>
-              <img src={imageSrc} alt={`Комплекс ухода «${title}»`} loading="eager" />
+          {services.faceCare.items.map((ritual) => (
+            <article className="ritual-card" key={ritual.id}>
+              <img src={ritual.image} alt={`Комплекс ухода «${ritual.name}»`} loading="eager" />
               <div>
-                <span>45 мин · 3 500 ₽</span>
-                <h3>{title}</h3>
-                <p>{desc}</p>
+                <span>{services.faceCare.duration} · {services.faceCare.price}</span>
+                <h3>{ritual.name}</h3>
+                <p>{ritual.description}</p>
               </div>
             </article>
           ))}
@@ -261,15 +172,15 @@ export default function Home() {
 
       <section className="brow-section section-narrow" id="brows">
         <div className="brow-heading">
-          <p className="eyebrow">Брови и ресницы</p>
-          <h2>Выразительный взгляд</h2>
+          <p className="eyebrow">{services.brows.eyebrow}</p>
+          <h2>{services.brows.title}</h2>
         </div>
         <article className="price-card brow-price-card">
-          <p className="card-kicker">{browPriceGroup.lead}</p>
+          <p className="card-kicker">{services.brows.lead}</p>
           <div className="price-list">
-            {browPriceGroup.items.map(([name, price]) => (
-              <div className="price-row" key={name}>
-                <span>{name}</span><b>{price}</b>
+            {services.brows.items.map((item) => (
+              <div className="price-row" key={item.id}>
+                <span>{item.name}</span><b>{item.price}</b>
               </div>
             ))}
           </div>
