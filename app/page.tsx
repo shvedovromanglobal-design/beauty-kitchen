@@ -11,6 +11,39 @@ const bookingUrl = "https://widget.sonline.su/ru/services/?placeid=118603582";
 const telegramUrl = "https://t.me/beautykitchenCC";
 const mapUrl = "https://yandex.ru/maps/org/beauty_kitchen/151119118493/";
 
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  name: "Beauty Kitchen",
+  url: "https://beautykitchen-comcity.gitverse.site/",
+  telephone: "+7 977 427-70-07",
+  priceRange: "₽₽",
+  image: "https://beautykitchen-comcity.gitverse.site/images/works/french-nails.jpg",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Киевское шоссе, 22-й километр, 6с1кА5, этаж −2",
+    addressLocality: "Москва",
+    addressCountry: "RU",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "09:00",
+      closes: "21:00",
+    },
+  ],
+  sameAs: [mapUrl, telegramUrl],
+};
+
 const gallery = [
   ["/images/works/marble-nails.jpg", "Мраморный дизайн ногтей"],
   ["/images/works/french-nails.jpg", "Френч в нюдовых оттенках"],
@@ -35,6 +68,10 @@ function Arrow() {
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Beauty Kitchen — наверх">
           <span className="brand-mark">BK</span>
@@ -46,6 +83,7 @@ export default function Home() {
         <nav aria-label="Основная навигация">
           <a href="#services">Услуги</a>
           <a href="#works">Работы</a>
+          <a href="#route">Как пройти</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <a className="button button-small" href={bookingUrl} target="_blank" rel="noreferrer">
@@ -69,12 +107,20 @@ export default function Home() {
           </div>
           <div className="trust-row">
             <span><strong>4,9</strong> рейтинг на Яндексе</span>
-            <span><strong>103</strong> оценки гостей</span>
+            <span><strong>100+</strong> оценок гостей</span>
             <span><strong>09–21</strong> ежедневно</span>
           </div>
         </div>
         <div className="hero-visual">
-          <img src="/images/works/french-nails.jpg" alt="Маникюр, выполненный в Beauty Kitchen" />
+          <img
+            src="/images/works/french-nails.jpg"
+            alt="Маникюр, выполненный в Beauty Kitchen"
+            width="1200"
+            height="1600"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className="hero-note">
             <span>Хорошее место</span>
             <b>2026</b>
@@ -90,7 +136,7 @@ export default function Home() {
       <section className="first-visit-offer" aria-label="Скидка на первое посещение">
         <span>Первое знакомство</span>
         <strong>−10%</strong>
-        <p>на первое посещение Beauty Kitchen</p>
+        <p>на первое посещение до 31 декабря 2026 года</p>
         <a href={bookingUrl} target="_blank" rel="noreferrer">Получить скидку <Arrow /></a>
       </section>
 
@@ -222,7 +268,7 @@ export default function Home() {
         <div className="review-summary">
           <p className="eyebrow">Говорят гости</p>
           <div><strong>4,9</strong><span>★★★★★</span></div>
-          <p>на основе 103 оценок в Яндекс Картах</p>
+          <p>на основе более 100 оценок в Яндекс Картах</p>
           <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">Все отзывы <Arrow /></a>
         </div>
         <div className="review-list">
@@ -232,6 +278,37 @@ export default function Home() {
               <cite>{name} · Яндекс Карты</cite>
             </blockquote>
           ))}
+        </div>
+      </section>
+
+      <section className="route-section section" id="route">
+        <div className="route-heading">
+          <p className="eyebrow">Как нас найти</p>
+          <h2>Beauty Kitchen<br />внутри Comcity</h2>
+          <p>
+            Студия находится в корпусе А5 на этаже −2. От метро «Румянцево» —
+            около 590 метров пешком.
+          </p>
+        </div>
+        <div className="route-card">
+          <ol>
+            <li>
+              <span>01</span>
+              <div><b>Откройте маршрут</b><p>Яндекс Карты приведут к нужному корпусу Comcity.</p></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><b>Найдите корпус А5</b><p>Адрес: Киевское шоссе, 22-й километр, 6с1кА5.</p></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><b>Спуститесь на этаж −2</b><p>Если понадобится помощь, позвоните администратору.</p></div>
+            </li>
+          </ol>
+          <div className="route-actions">
+            <a className="button" href={mapUrl} target="_blank" rel="noreferrer">Открыть маршрут <Arrow /></a>
+            <a className="text-link" href="tel:+79774277007">+7 977 427-70-07</a>
+          </div>
         </div>
       </section>
 

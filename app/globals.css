@@ -16,7 +16,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-#services, #extras, #face, #brows, #studio, #works, #contacts { scroll-margin-top: 36px; }
+#services, #extras, #face, #brows, #studio, #works, #route, #contacts { scroll-margin-top: 36px; }
 body {
   margin: 0;
   color: var(--ink);
@@ -98,7 +98,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .trust-row span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgba(17,21,18,.6); }
 .trust-row strong { display: block; margin-bottom: 5px; font: 400 25px/1 Georgia, serif; color: var(--ink); letter-spacing: -.04em; }
 .hero-visual { position: relative; overflow: hidden; }
-.hero-visual > img { height: 100%; object-fit: cover; }
+.hero-visual > img { height: 100%; object-fit: cover; background: var(--green-light); }
 .hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64,82,71,.2), rgba(64,82,71,.03) 38%, transparent 65%); }
 .hero-note {
   position: absolute; z-index: 2; right: 34px; bottom: 34px; width: 132px; height: 132px;
@@ -208,6 +208,18 @@ blockquote { margin: 0; padding: 27px 0 29px; border-bottom: 1px solid var(--lin
 blockquote p { margin: 0 0 13px; font: 400 25px/1.35 Georgia, serif; letter-spacing: -.025em; }
 blockquote cite { font-style: normal; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #7b7c73; }
 
+.route-section { padding: 105px 0; display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; align-items: start; }
+.route-heading { position: sticky; top: 48px; }
+.route-heading h2 { font-size: clamp(50px, 5.2vw, 76px); }
+.route-heading > p:last-child { max-width: 470px; margin: 30px 0 0; color: #6c6e65; font-size: 15px; line-height: 1.7; }
+.route-card { padding: 8px 0 0; border-top: 1px solid var(--ink); }
+.route-card ol { margin: 0; padding: 0; list-style: none; }
+.route-card li { padding: 25px 0 27px; display: grid; grid-template-columns: 54px 1fr; gap: 20px; border-bottom: 1px solid var(--line); }
+.route-card li > span { padding-top: 4px; color: var(--green); font: 400 13px Georgia, serif; }
+.route-card li b { display: block; font: 400 27px/1.1 Georgia, serif; letter-spacing: -.03em; }
+.route-card li p { margin: 9px 0 0; color: #77786f; font-size: 13px; line-height: 1.55; }
+.route-actions { margin-top: 34px; display: flex; align-items: center; gap: 28px; }
+
 .contact-section { display: grid; grid-template-columns: 1fr 1fr; background: var(--green-deep); color: white; }
 .contact-copy { padding: 110px max(64px, calc((100vw - 1320px) / 2)); padding-right: 7vw; }
 .contact-copy h2 { font-size: clamp(56px, 6vw, 88px); }
@@ -251,7 +263,7 @@ footer > span { font-size: 10px; opacity: .5; white-space: nowrap; }
   .first-visit-offer strong { font-size: 76px; }
   .first-visit-offer a { grid-column: 1 / -1; width: max-content; margin-top: 8px; }
   .section, .section-narrow { width: calc(100% - 40px); }
-  .intro, .face-heading, .studio-story, .reviews { grid-template-columns: 1fr; gap: 34px; }
+  .intro, .face-heading, .studio-story, .reviews, .route-section { grid-template-columns: 1fr; gap: 34px; }
   .intro { padding: 72px 0 38px; }
   h2 { font-size: 51px; }
   .featured-complexes { grid-template-columns: 1fr; }
@@ -277,6 +289,9 @@ footer > span { font-size: 10px; opacity: .5; white-space: nowrap; }
   .gallery-1, .gallery-6 { grid-column: span 2; }
   .reviews { padding: 68px 0; }
   blockquote p { font-size: 22px; }
+  .route-section { padding: 68px 0; }
+  .route-heading { position: static; }
+  .route-heading h2 { font-size: 51px; }
   .contact-section { grid-template-columns: 1fr; }
   .contact-copy { padding: 68px 22px 54px; }
   .contact-image { min-height: 420px; }
@@ -301,6 +316,8 @@ footer > span { font-size: 10px; opacity: .5; white-space: nowrap; }
   .price-row { font-size: 12px; }
   .gallery { grid-auto-rows: 175px; }
   .contact-actions .button { width: 100%; }
+  .route-actions { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .route-actions .button { width: 100%; }
   .contact-details > div { grid-template-columns: 82px 1fr; }
 }
 
