@@ -4,7 +4,7 @@ import services from "@/public/data/services.json";
 export const metadata: Metadata = {
   title: "Beauty Kitchen — студия красоты в Comcity",
   description:
-    "Маникюр, педикюр, оформление бровей и уход за лицом в Beauty Kitchen. Киевское шоссе, Comcity. Онлайн-запись ежедневно с 09:00 до 21:00.",
+    "Маникюр, педикюр, брови, наращивание ресниц, перманентный макияж и уход за лицом в Beauty Kitchen. Comcity. Онлайн-запись ежедневно с 09:00 до 21:00.",
 };
 
 const bookingUrl = "https://widget.sonline.su/ru/services/?placeid=118603582";
@@ -42,6 +42,19 @@ const localBusinessSchema = {
     },
   ],
   sameAs: [mapUrl, telegramUrl],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Новые услуги Beauty Kitchen",
+    itemListElement: [
+      services.brows.highlight,
+      ...services.permanentMakeup.items,
+    ].map((service) => ({
+      "@type": "Offer",
+      priceCurrency: "RUB",
+      price: service.price.replace(/\D/g, ""),
+      itemOffered: { "@type": "Service", name: service.name },
+    })),
+  },
 };
 
 const gallery = [
@@ -93,7 +106,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Маникюр · Педикюр · Уход за лицом · Брови и ресницы</p>
+          <p className="eyebrow">Маникюр · Педикюр · Уход за лицом · Брови и ресницы · Перманентный макияж</p>
           <h1>Красота, для которой <i>нашлось время</i></h1>
           <p className="hero-text">
             Студия красоты в Comcity с онлайн-записью и удобным графиком —
@@ -130,7 +143,7 @@ export default function Home() {
 
       <section className="ticker" aria-label="Направления студии">
         <span>Маникюр</span><i>✦</i><span>Педикюр</span><i>✦</i><span>Уход за лицом</span><i>✦</i>
-        <span>Брови</span><i>✦</i><span>Ресницы</span>
+        <span>Брови</span><i>✦</i><span>Ресницы</span><i>✦</i><span>Перманентный макияж</span>
       </section>
 
       <section className="first-visit-offer" aria-label="Скидка на первое посещение">
@@ -205,7 +218,7 @@ export default function Home() {
         <div className="ritual-scroller">
           {services.faceCare.items.map((ritual) => (
             <article className="ritual-card" key={ritual.id}>
-              <img src={ritual.image} alt={`Комплекс ухода «${ritual.name}»`} loading="eager" />
+              <img src={ritual.image} alt={`Комплекс ухода «${ritual.name}»`} width="900" height="1200" loading="lazy" decoding="async" />
               <div>
                 <span>{services.faceCare.duration} · {services.faceCare.price}</span>
                 <h3>{ritual.name}</h3>
@@ -221,6 +234,19 @@ export default function Home() {
           <p className="eyebrow">{services.brows.eyebrow}</p>
           <h2>{services.brows.title}</h2>
         </div>
+        <article className="service-highlight">
+          <div>
+            <p className="card-kicker">{services.brows.highlight.master}</p>
+            <h3>{services.brows.highlight.name}</h3>
+            <p>{services.brows.highlight.description}</p>
+          </div>
+          <div className="service-highlight-action">
+            <strong>{services.brows.highlight.price}</strong>
+            <a className="text-link" href={bookingUrl} target="_blank" rel="noreferrer">
+              Выбрать время <Arrow />
+            </a>
+          </div>
+        </article>
         <article className="price-card brow-price-card">
           <p className="card-kicker">{services.brows.lead}</p>
           <div className="price-list">
@@ -231,6 +257,33 @@ export default function Home() {
             ))}
           </div>
         </article>
+      </section>
+
+      <section className="permanent-section" id="permanent">
+        <div className="section permanent-layout">
+          <div className="permanent-copy">
+            <p className="eyebrow light">{services.permanentMakeup.eyebrow}</p>
+            <h2>{services.permanentMakeup.title}</h2>
+            <p>{services.permanentMakeup.description}</p>
+            <div className="permanent-meta">
+              <span>{services.permanentMakeup.duration}</span>
+              <span>{services.permanentMakeup.master}</span>
+            </div>
+          </div>
+          <article className="permanent-card">
+            <p className="card-kicker">{services.permanentMakeup.lead}</p>
+            <div className="price-list">
+              {services.permanentMakeup.items.map((item) => (
+                <div className="price-row" key={item.id}>
+                  <span>{item.name}</span><b>{item.price}</b>
+                </div>
+              ))}
+            </div>
+            <a className="button button-light" href={bookingUrl} target="_blank" rel="noreferrer">
+              Записаться онлайн <Arrow />
+            </a>
+          </article>
+        </div>
       </section>
 
       <section className="section studio-story" id="studio">
@@ -258,7 +311,7 @@ export default function Home() {
         <div className="gallery">
           {gallery.map(([src, alt], index) => (
             <figure className={`gallery-item gallery-${index + 1}`} key={src}>
-              <img src={src} alt={alt} loading="eager" />
+              <img src={src} alt={alt} width="1200" height="1200" loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>

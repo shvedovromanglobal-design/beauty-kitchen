@@ -58,7 +58,19 @@ try {
 
   assert(data.brows && typeof data.brows === "object", "brows: раздел обязателен");
   ["eyebrow", "title", "lead"].forEach((field) => requireText(data.brows[field], `brows.${field}`));
+  assert(data.brows.highlight && typeof data.brows.highlight === "object", "brows.highlight: блок обязателен");
+  ["id", "name", "description", "master", "price"].forEach((field) =>
+    requireText(data.brows.highlight[field], `brows.highlight.${field}`),
+  );
+  assert(!ids.has(data.brows.highlight.id), `brows.highlight.id: идентификатор «${data.brows.highlight.id}» повторяется`);
+  ids.add(data.brows.highlight.id);
   validatePriceItems(data.brows.items, "brows.items", ids);
+
+  assert(data.permanentMakeup && typeof data.permanentMakeup === "object", "permanentMakeup: раздел обязателен");
+  ["eyebrow", "title", "lead", "description", "duration", "master"].forEach((field) =>
+    requireText(data.permanentMakeup[field], `permanentMakeup.${field}`),
+  );
+  validatePriceItems(data.permanentMakeup.items, "permanentMakeup.items", ids);
 
   console.log(`services.json корректен: проверено ${ids.size} идентификаторов.`);
 } catch (error) {

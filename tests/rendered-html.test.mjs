@@ -26,4 +26,9 @@ test("renders the Beauty Kitchen landing page", async () => {
   assert.match(html, /\+7 977 427-70-07/);
   assert.match(html, /Киевское шоссе/);
   assert.match(html, /Ежедневно, 09:00–21:00/);
+  assert.match(html, /Наращивание ресниц — любой эффект и объём/);
+  assert.match(html, /Перманентный макияж губ/);
+  assert.match(html, /Межресничный перманентный макияж/);
+  assert.match(html, /13 500 ₽/);
+  assert.match(html, /3 900 ₽/);
 });

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-07-24",
+  "updatedAt": "2026-08-13",
   "featuredComplexes": [
     {
       "id": "hands-complex",
@@ -11,8 +11,8 @@
     {
       "id": "feet-complex",
       "eyebrow": "Комплекс для ног",
-      "name": "Снятие · педикюр · покрытие",
-      "price": "4 300 ₽"
+      "name": "Полный педикюр · покрытие",
+      "price": "4 000 ₽"
     }
   ],
   "groups": [
@@ -23,9 +23,9 @@
       "items": [
         { "id": "manicure-basic", "name": "Маникюр", "price": "1 600 ₽" },
         { "id": "manicure-men", "name": "Мужской маникюр", "price": "1 900 ₽" },
-        { "id": "manicure-lacquer", "name": "Маникюр + лак", "price": "2 000 ₽" },
-        { "id": "manicure-men-coating", "name": "Мужской маникюр + покрытие", "price": "2 600 ₽" },
-        { "id": "manicure-gel", "name": "Маникюр + гель-лак", "price": "3 000 ₽" },
+        { "id": "manicure-lacquer", "name": "Маникюр + обычный лак", "price": "2 000 ₽" },
+        { "id": "manicure-gel", "name": "Маникюр + гель-лак без снятия", "price": "3 000 ₽" },
+        { "id": "manicure-gel-removal", "name": "Маникюр + снятие + гель-лак", "price": "3 300 ₽" },
         { "id": "manicure-kids", "name": "Детский маникюр", "price": "1 000 ₽" }
       ]
     },
@@ -36,25 +36,23 @@
       "items": [
         { "id": "pedicure-express", "name": "Экспресс-педикюр", "price": "2 200 ₽" },
         { "id": "pedicure-full", "name": "Полный педикюр", "price": "2 900 ₽" },
-        { "id": "pedicure-men", "name": "Мужской педикюр", "price": "3 200 ₽" },
+        { "id": "pedicure-men", "name": "Мужской педикюр", "price": "3 700 ₽" },
         { "id": "pedicure-express-gel", "name": "Экспресс + гель-лак", "price": "3 500 ₽" },
         { "id": "pedicure-full-gel", "name": "Полный + гель-лак", "price": "4 000 ₽" },
-        { "id": "pedicure-smart", "name": "SMART к процедуре", "price": "+500 ₽" },
+        { "id": "pedicure-smart", "name": "SMART-педикюр без покрытия", "price": "3 400 ₽" },
+        { "id": "pedicure-smart-gel", "name": "SMART-педикюр + гель-лак", "price": "4 500 ₽" },
         { "id": "pedicure-massage", "name": "Массаж стоп, 15 минут", "price": "700 ₽" }
       ]
     },
     {
       "id": "extensions",
       "title": "Наращивание",
-      "lead": "Длина и коррекция",
+      "lead": "Наращивание и коррекция",
       "items": [
-        { "id": "extensions-1-2", "name": "Наращивание, длина 1–2", "price": "4 200 ₽" },
-        { "id": "extensions-3-4", "name": "Наращивание, длина 3–4", "price": "4 500 ₽" },
-        { "id": "extensions-5", "name": "Наращивание, длина 5+", "price": "5 100 ₽" },
-        { "id": "extensions-correction-1-2", "name": "Коррекция, длина 1–2", "price": "4 000 ₽" },
-        { "id": "extensions-correction-3-4", "name": "Коррекция, длина 3–4", "price": "4 200 ₽" },
-        { "id": "extensions-correction-5", "name": "Коррекция, длина 5+", "price": "4 700 ₽" },
-        { "id": "extensions-repair", "name": "Ремонт ногтя", "price": "350–500 ₽" }
+        { "id": "extensions-new", "name": "Наращивание ногтей", "price": "4 200 ₽" },
+        { "id": "extensions-correction", "name": "Коррекция наращённых ногтей", "price": "4 000 ₽" },
+        { "id": "extensions-removal", "name": "Снятие наращённых ногтей", "price": "700 ₽" },
+        { "id": "extensions-repair", "name": "Ремонт одного ногтя", "price": "350 ₽" }
       ]
     }
   ],
@@ -79,7 +77,9 @@
       { "id": "face-reboot", "name": "Перезагрузка", "description": "Очищение и лимфодренаж", "image": "/images/complexes/complex-2.jpg" },
       { "id": "face-youth", "name": "Фундамент молодости", "description": "Пилинг и восстановление", "image": "/images/complexes/complex-3.jpg" },
       { "id": "face-lifting", "name": "Лифтинг без уколов", "description": "Микротоки и упругость", "image": "/images/complexes/complex-4.jpg" },
+      { "id": "face-texture", "name": "Идеальная текстура", "description": "Peach Peel, детокс и золотая маска", "image": "/images/studio/cosmetics.jpg" },
       { "id": "face-hydration", "name": "Объёмное увлажнение", "description": "4D-увлажнение и гиалуроновая сыворотка", "image": "/images/complexes/complex-6.jpg" },
+      { "id": "face-impulse", "name": "Импульс красоты", "description": "Питание, массаж и восстановление упругости", "image": "/images/studio/brushes.jpg" },
       { "id": "face-apple", "name": "Наливное яблочко", "description": "RF-лифтинг и живой коллаген", "image": "/images/complexes/complex-8.jpg" },
       { "id": "face-morning", "name": "Бодрое утро", "description": "Лимфодренаж и кислородная маска", "image": "/images/complexes/complex-9.jpg" },
       { "id": "face-sculpture", "name": "Скульптура лица", "description": "RF + EMS и пептидный уход", "image": "/images/complexes/complex-10.jpg" }
@@ -88,15 +88,37 @@
   "brows": {
     "eyebrow": "Брови и ресницы",
     "title": "Выразительный взгляд",
-    "lead": "Форма, цвет и ламинирование",
+    "lead": "Форма, цвет, ламинирование и наращивание",
+    "highlight": {
+      "id": "lashes-extension",
+      "name": "Наращивание ресниц — любой эффект и объём",
+      "description": "Единая цена для любого эффекта и объёма. Длительность процедуры — 2 часа.",
+      "master": "Мастер Юлия Мошовец",
+      "price": "3 900 ₽"
+    },
     "items": [
-      { "id": "brows-color", "name": "Коррекция + окрашивание", "price": "2 200 ₽" },
-      { "id": "brows-architecture", "name": "Архитектура + окрашивание", "price": "2 800 ₽" },
+      { "id": "brows-lami-complex", "name": "Lami-комплекс: брови + ресницы", "price": "5 000 ₽" },
+      { "id": "brows-botox", "name": "Ботокс", "price": "500 ₽" },
+      { "id": "brows-correction", "name": "Коррекция и прореживание бровей", "price": "1 500 ₽" },
       { "id": "brows-men", "name": "Мужская коррекция бровей", "price": "1 500 ₽" },
       { "id": "lashes-color", "name": "Окрашивание ресниц", "price": "1 000 ₽" },
-      { "id": "lashes-lamination", "name": "Ламинирование ресниц", "price": "3 300 ₽" },
+      { "id": "lashes-lamination", "name": "Ламинирование ресниц + окрашивание + ботокс", "price": "3 300 ₽" },
       { "id": "brows-lamination", "name": "Ламинирование бровей", "price": "3 800 ₽" },
-      { "id": "lashes-removal", "name": "Снятие наращённых ресниц", "price": "500 ₽" }
+      { "id": "brows-lightening-botox", "name": "Осветление + окрашивание + коррекция + ботокс", "price": "2 500 ₽" },
+      { "id": "brows-lightening", "name": "Осветление + окрашивание + коррекция", "price": "2 000 ₽" }
+    ]
+  },
+  "permanentMakeup": {
+    "eyebrow": "Новая услуга",
+    "title": "Перманентный макияж",
+    "lead": "Три зоны по единой цене",
+    "description": "Аккуратный акцент на чертах лица и меньше времени на ежедневный макияж.",
+    "duration": "2 часа",
+    "master": "Мастер Юлия Мошовец",
+    "items": [
+      { "id": "permanent-lips", "name": "Перманентный макияж губ", "price": "13 500 ₽" },
+      { "id": "permanent-brows", "name": "Перманентный макияж бровей", "price": "13 500 ₽" },
+      { "id": "permanent-eyeliner", "name": "Межресничный перманентный макияж", "price": "13 500 ₽" }
     ]
   }
 }
